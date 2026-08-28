@@ -1,0 +1,2570 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Bóveda Secreta del Amor ❤️ Kitty & Spidey</title>
+  <meta name="description" content="Nuestra Bóveda Secreta de Recuerdos y Amor - Hello Kitty x Spider-Man Chibi Crossover" />
+  
+  <!-- Google Fonts: Fredoka for cute titles, Outfit for clean UI, Caveat for handwritten letter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fredoka:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* =========================================================
+       CSS VARIABLES & THEME TOKENS
+       ========================================================= */
+    :root {
+      /* Kitty Pastel Palette */
+      --pink-soft: #ffe4e9;
+      --pink-pastel: #ffb6c1;
+      --pink-primary: #ff5e88;
+      --pink-vibrant: #ff2d6d;
+      --pink-glow: rgba(255, 94, 136, 0.4);
+      --white-creme: #fffbfd;
+      
+      /* Spider-Man Palette */
+      --spidey-red: #e62429;
+      --spidey-red-glow: rgba(230, 36, 41, 0.45);
+      --spidey-blue: #0984e3;
+      --spidey-blue-dark: #121c3b;
+      --spidey-blue-glow: rgba(9, 132, 227, 0.4);
+      
+      /* Metallic Vault Palette */
+      --vault-dark: #1e2430;
+      --vault-metal: #2d3748;
+      --vault-metal-light: #4a5568;
+      --vault-gold: #f6e05e;
+      --vault-rim: #cbd5e1;
+      --vault-shadow: rgba(0, 0, 0, 0.6);
+
+      /* General Tokens */
+      --bg-gradient: linear-gradient(135deg, #181427 0%, #2b1b36 50%, #151d38 100%);
+      --glass-bg: rgba(255, 255, 255, 0.85);
+      --glass-border: rgba(255, 255, 255, 0.6);
+      --glass-dark: rgba(26, 20, 38, 0.75);
+      --radius-sm: 10px;
+      --radius-md: 18px;
+      --radius-lg: 28px;
+      --radius-full: 9999px;
+      --shadow-sm: 0 4px 12px rgba(0,0,0,0.08);
+      --shadow-md: 0 10px 25px rgba(0,0,0,0.15);
+      --shadow-lg: 0 20px 40px rgba(0,0,0,0.25);
+      --transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: var(--bg-gradient);
+      color: #333;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(0,0,0,0.2);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--pink-primary);
+      border-radius: var(--radius-full);
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--spidey-red);
+    }
+
+    /* Interactive Particle Canvas */
+    #particles-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* =========================================================
+       1. PANTALLA DE BLOQUEO (BÓVEDA DE ALTA FIDELIDAD)
+       ========================================================= */
+    #vault-screen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 1200px;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+      background: radial-gradient(circle at center, #2e2640 0%, #12101d 100%);
+      padding: 20px;
+      overflow: hidden;
+    }
+
+    #vault-screen.unlocked {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* Vault Doors Splitting in 3D */
+    .vault-door-left, .vault-door-right {
+      position: absolute;
+      top: 0;
+      height: 100%;
+      width: 50%;
+      background: linear-gradient(135deg, #2b3240 0%, #1c222e 100%);
+      border-bottom: 4px solid #141720;
+      z-index: 2;
+      transition: transform 1.2s cubic-bezier(0.77, 0, 0.175, 1);
+      box-shadow: inset 0 0 50px rgba(0,0,0,0.8);
+      display: flex;
+      align-items: center;
+    }
+
+    .vault-door-left {
+      left: 0;
+      transform-origin: left center;
+      border-right: 3px solid #4a5568;
+    }
+    .vault-door-right {
+      right: 0;
+      transform-origin: right center;
+      border-left: 3px solid #4a5568;
+    }
+
+    #vault-screen.opening .vault-door-left {
+      transform: rotateY(-105deg);
+    }
+    #vault-screen.opening .vault-door-right {
+      transform: rotateY(105deg);
+    }
+
+    /* Safe Structure / Vault Body */
+    .vault-container {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 480px;
+      background: rgba(30, 36, 48, 0.95);
+      border-radius: var(--radius-lg);
+      border: 3px solid #64748b;
+      box-shadow: 0 0 50px rgba(0,0,0,0.8), 
+                  0 0 25px var(--pink-glow),
+                  0 0 25px var(--spidey-blue-glow);
+      padding: 25px 20px 30px;
+      text-align: center;
+      backdrop-filter: blur(16px);
+      transition: transform 0.5s ease;
+    }
+
+    .vault-container.shake {
+      animation: shakeVault 0.5s ease-in-out;
+    }
+
+    @keyframes shakeVault {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-12px) rotate(-1deg); }
+      40%, 80% { transform: translateX(12px) rotate(1deg); }
+    }
+
+    /* Flanking Chibis on the Vault */
+    .vault-chibi-kitty, .vault-chibi-spidey {
+      position: absolute;
+      width: 95px;
+      height: 95px;
+      filter: drop-shadow(0 8px 16px rgba(0,0,0,0.5));
+      z-index: 20;
+      transition: transform 0.3s ease;
+      cursor: pointer;
+    }
+
+    .vault-chibi-kitty {
+      top: -45px;
+      left: 10px;
+      animation: floatSlow 3s ease-in-out infinite alternate;
+    }
+    .vault-chibi-spidey {
+      top: -50px;
+      right: 15px;
+      animation: swingSpidey 3.5s ease-in-out infinite alternate;
+      transform-origin: top center;
+    }
+
+    .vault-chibi-kitty:hover {
+      transform: scale(1.15) rotate(-5deg);
+    }
+    .vault-chibi-spidey:hover {
+      transform: scale(1.15) rotate(10deg);
+    }
+
+    @keyframes floatSlow {
+      0% { transform: translateY(0) rotate(0deg); }
+      100% { transform: translateY(-8px) rotate(-4deg); }
+    }
+
+    @keyframes swingSpidey {
+      0% { transform: rotate(-6deg) translateY(0); }
+      100% { transform: rotate(8deg) translateY(6px); }
+    }
+
+    /* Web String for hanging Spidey */
+    .spidey-web-line {
+      position: absolute;
+      top: -70px;
+      right: 58px;
+      width: 2px;
+      height: 70px;
+      background: linear-gradient(to bottom, transparent, #ffffff, #94a3b8);
+      z-index: 15;
+    }
+
+    /* Vault Title */
+    .vault-title {
+      font-family: 'Fredoka', cursive;
+      font-size: 1.7rem;
+      font-weight: 700;
+      background: linear-gradient(90deg, #ff8da1, #ffffff, #60a5fa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-top: 15px;
+      margin-bottom: 5px;
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .vault-subtitle {
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      margin-bottom: 20px;
+    }
+
+    /* Vault Rotating Wheel */
+    .vault-wheel-wrapper {
+      position: relative;
+      width: 140px;
+      height: 140px;
+      margin: 0 auto 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .vault-wheel-outer {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: radial-gradient(circle, #3a4556 0%, #1e2430 70%, #0f131a 100%);
+      border: 4px solid #64748b;
+      box-shadow: 0 0 20px rgba(0,0,0,0.8), inset 0 0 15px rgba(0,0,0,0.9);
+      transition: transform 1.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+      cursor: pointer;
+    }
+
+    .vault-wheel-spoke {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 120%;
+      height: 8px;
+      background: linear-gradient(90deg, #cbd5e1, #475569, #cbd5e1);
+      border-radius: 4px;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 2px 4px rgba(0,0,0,0.4);
+    }
+    .spoke-2 { transform: translate(-50%, -50%) rotate(60deg); }
+    .spoke-3 { transform: translate(-50%, -50%) rotate(120deg); }
+
+    .vault-wheel-center {
+      position: relative;
+      z-index: 5;
+      width: 65px;
+      height: 65px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ff7597 0%, #e62429 50%, #0984e3 100%);
+      border: 3px solid #ffffff;
+      box-shadow: 0 0 15px rgba(255, 117, 151, 0.8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.4rem;
+    }
+
+    /* Passcode Input Display */
+    .vault-display {
+      background: #0f141e;
+      border: 2px solid #334155;
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: inset 0 2px 8px rgba(0,0,0,0.8);
+      transition: border-color 0.3s ease;
+    }
+
+    .vault-display.focused {
+      border-color: var(--pink-primary);
+      box-shadow: 0 0 12px var(--pink-glow), inset 0 2px 8px rgba(0,0,0,0.8);
+    }
+
+    .vault-display.error {
+      border-color: var(--spidey-red);
+      box-shadow: 0 0 15px var(--spidey-red-glow);
+    }
+
+    .vault-input {
+      background: transparent;
+      border: none;
+      color: #fff;
+      font-family: 'Fredoka', monospace;
+      font-size: 1.4rem;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-align: center;
+      width: 100%;
+      outline: none;
+    }
+
+    .vault-input::placeholder {
+      color: #475569;
+      letter-spacing: 1px;
+      font-size: 1rem;
+    }
+
+    /* Keypad Grid */
+    .keypad-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+
+    .key-btn {
+      background: linear-gradient(135deg, #2b3548 0%, #1e2638 100%);
+      border: 1px solid #475569;
+      color: #f1f5f9;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      padding: 12px 0;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.1);
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .key-btn:active {
+      transform: scale(0.94);
+      background: #141b27;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.4);
+    }
+
+    .key-btn.action-btn {
+      font-size: 1rem;
+      background: linear-gradient(135deg, #374151 0%, #1f2937 100%);
+      color: #cbd5e1;
+    }
+
+    .key-btn.submit-btn {
+      grid-column: span 3;
+      background: linear-gradient(135deg, var(--pink-primary) 0%, var(--spidey-red) 50%, var(--spidey-blue) 100%);
+      color: white;
+      font-size: 1.15rem;
+      font-weight: 700;
+      padding: 14px;
+      border: none;
+      border-radius: var(--radius-md);
+      box-shadow: 0 6px 20px var(--pink-glow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .key-btn.submit-btn:hover {
+      filter: brightness(1.1);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px var(--pink-glow);
+    }
+
+    /* Vault Error Message Feedback */
+    .vault-feedback {
+      min-height: 22px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #f87171;
+      margin-top: 8px;
+      transition: all 0.3s ease;
+      opacity: 0;
+      transform: translateY(-5px);
+    }
+
+    .vault-feedback.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Quick Hint badge */
+    .vault-hint {
+      font-size: 0.78rem;
+      color: #94a3b8;
+      margin-top: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(255,255,255,0.05);
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+    }
+
+    /* =========================================================
+       2. INTERIOR DE LA BÓVEDA (MAIN CONTENT)
+       ========================================================= */
+    #main-app {
+      position: relative;
+      z-index: 10;
+      min-height: 100vh;
+      opacity: 0;
+      transition: opacity 0.8s ease 0.4s;
+      padding-bottom: 90px;
+      display: none;
+    }
+
+    #main-app.active {
+      opacity: 1;
+      display: block;
+    }
+
+    /* Top Hero Banner & Crossover Header */
+    .app-header {
+      position: relative;
+      background: linear-gradient(135deg, rgba(255, 182, 193, 0.2) 0%, rgba(9, 132, 227, 0.2) 100%);
+      backdrop-filter: blur(12px);
+      border-bottom: 2px solid rgba(255, 255, 255, 0.15);
+      padding: 30px 20px 25px;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .header-crossover-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--glass-dark);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 6px 18px;
+      border-radius: var(--radius-full);
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 12px;
+    }
+
+    .header-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      background: linear-gradient(90deg, #ff7597 0%, #ffffff 40%, #60a5fa 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 6px;
+      letter-spacing: 0.5px;
+    }
+
+    .header-names {
+      font-size: 1.05rem;
+      color: #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .header-names span.heart-badge {
+      color: #ff2d6d;
+      animation: heartbeat 1.5s infinite;
+      display: inline-block;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      15%, 45% { transform: scale(1.3); }
+      30% { transform: scale(1.1); }
+    }
+
+    /* Floating Chibi Avatars in Header */
+    .header-chibi {
+      position: absolute;
+      width: 70px;
+      height: 70px;
+      top: 20px;
+      filter: drop-shadow(0 6px 12px rgba(0,0,0,0.4));
+      cursor: pointer;
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .header-chibi.kitty { left: 20px; }
+    .header-chibi.spidey { right: 20px; }
+    .header-chibi:hover { transform: scale(1.2) rotate(10deg); }
+
+    /* Top Sound & Action Bar */
+    .top-controls {
+      position: fixed;
+      top: 15px;
+      right: 15px;
+      z-index: 100;
+      display: flex;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--glass-dark);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      transition: var(--transition);
+    }
+
+    .icon-btn:hover {
+      transform: scale(1.1);
+      background: var(--pink-primary);
+      border-color: #fff;
+    }
+
+    /* Navigation Tabs / Section Pills */
+    .nav-container {
+      max-width: 600px;
+      margin: 25px auto 10px;
+      padding: 0 20px;
+    }
+
+    .nav-pills {
+      display: flex;
+      background: var(--glass-dark);
+      padding: 6px;
+      border-radius: var(--radius-full);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      box-shadow: var(--shadow-md);
+      position: relative;
+    }
+
+    .nav-pill {
+      flex: 1;
+      padding: 10px 14px;
+      text-align: center;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #94a3b8;
+      border: none;
+      background: transparent;
+      border-radius: var(--radius-full);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .nav-pill.active {
+      color: #fff;
+      background: linear-gradient(135deg, var(--pink-primary) 0%, var(--spidey-red) 50%, var(--spidey-blue) 100%);
+      box-shadow: 0 4px 15px var(--pink-glow);
+    }
+
+    /* App Content Wrapper & Swipe Sections */
+    .sections-wrapper {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 15px 20px;
+      transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    .app-section {
+      display: none;
+      animation: fadeInSection 0.5s ease forwards;
+    }
+
+    .app-section.active {
+      display: block;
+    }
+
+    @keyframes fadeInSection {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =========================================================
+       SECCIÓN 1: CONTADOR EN VIVO (25/06/2025)
+       ========================================================= */
+    .counter-card {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.03) 100%);
+      border: 2px solid rgba(255, 255, 255, 0.18);
+      border-radius: var(--radius-lg);
+      padding: 35px 25px;
+      text-align: center;
+      backdrop-filter: blur(20px);
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 30px;
+    }
+
+    /* Web corner decoration */
+    .web-corner-tl {
+      position: absolute;
+      top: -10px;
+      left: -10px;
+      width: 90px;
+      height: 90px;
+      opacity: 0.4;
+      pointer-events: none;
+    }
+    .bow-corner-tr {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 45px;
+      height: 45px;
+      opacity: 0.85;
+      pointer-events: none;
+    }
+
+    .counter-title-wrap {
+      margin-bottom: 25px;
+    }
+
+    .counter-badge {
+      display: inline-block;
+      background: linear-gradient(90deg, #ff7597, #e62429);
+      color: white;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 5px 16px;
+      border-radius: var(--radius-full);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      box-shadow: 0 4px 10px var(--pink-glow);
+    }
+
+    .counter-heading {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.8rem;
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .counter-date-text {
+      color: #cbd5e1;
+      font-size: 0.95rem;
+      margin-top: 4px;
+    }
+
+    /* Live Counter Units Grid */
+    .timer-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 15px;
+      max-width: 650px;
+      margin: 0 auto 25px;
+    }
+
+    .timer-unit-box {
+      background: rgba(18, 22, 34, 0.85);
+      border: 1.5px solid rgba(255, 117, 151, 0.3);
+      border-radius: var(--radius-md);
+      padding: 18px 10px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.4), inset 0 0 10px rgba(255, 94, 136, 0.1);
+      position: relative;
+      transition: var(--transition);
+    }
+
+    .timer-unit-box:hover {
+      transform: translateY(-4px);
+      border-color: var(--pink-primary);
+      box-shadow: 0 12px 25px var(--pink-glow);
+    }
+
+    .timer-unit-box:nth-child(2) {
+      border-color: rgba(230, 36, 41, 0.35);
+    }
+    .timer-unit-box:nth-child(2):hover {
+      border-color: var(--spidey-red);
+      box-shadow: 0 12px 25px var(--spidey-red-glow);
+    }
+
+    .timer-unit-box:nth-child(3) {
+      border-color: rgba(9, 132, 227, 0.35);
+    }
+    .timer-unit-box:nth-child(3):hover {
+      border-color: var(--spidey-blue);
+      box-shadow: 0 12px 25px var(--spidey-blue-glow);
+    }
+
+    .timer-num {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .timer-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #94a3b8;
+    }
+
+    /* Extra Stats Pill Cards */
+    .extra-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .stat-pill {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-align: left;
+    }
+
+    .stat-icon {
+      font-size: 1.8rem;
+      flex-shrink: 0;
+    }
+
+    .stat-val {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .stat-desc {
+      font-size: 0.78rem;
+      color: #94a3b8;
+    }
+
+    /* =========================================================
+       SECCIÓN 2: CARTA ANIMADA (TYPEWRITER & PARCHMENT)
+       ========================================================= */
+    .letter-container {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .parchment-card {
+      background: #fffdfa;
+      background-image: radial-gradient(#f0e6d6 1px, transparent 0);
+      background-size: 24px 24px;
+      border: 4px double #d4af37;
+      border-radius: var(--radius-lg);
+      padding: 40px 35px 30px;
+      color: #2c2523;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.5), 0 0 30px rgba(255, 182, 193, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Wax Seal Header with Chibi Kittys & Spidey */
+    .wax-seal {
+      position: absolute;
+      top: -15px;
+      right: 35px;
+      width: 75px;
+      height: 75px;
+      background: radial-gradient(circle, #e62429 0%, #b91c1c 80%, #7f1d1d 100%);
+      border-radius: 50%;
+      border: 3px solid #fecaca;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.3), inset 0 0 10px rgba(0,0,0,0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 1.8rem;
+      transform: rotate(-12deg);
+      z-index: 10;
+    }
+
+    .letter-header-decor {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      border-bottom: 2px dashed #e2d9cc;
+      padding-bottom: 20px;
+      margin-bottom: 25px;
+    }
+
+    .letter-chibi-badge {
+      width: 55px;
+      height: 55px;
+      flex-shrink: 0;
+    }
+
+    .letter-title {
+      font-family: 'Fredoka', cursive;
+      font-size: 1.6rem;
+      color: #991b1b;
+      margin-bottom: 4px;
+    }
+
+    .letter-date-meta {
+      font-size: 0.85rem;
+      color: #78716c;
+      font-weight: 500;
+    }
+
+    /* Typewriter Text Box */
+    .letter-body {
+      font-family: 'Caveat', cursive;
+      font-size: 1.55rem;
+      line-height: 1.7;
+      color: #27272a;
+      min-height: 250px;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+      letter-spacing: 0.5px;
+    }
+
+    .typing-cursor {
+      display: inline-block;
+      width: 3px;
+      height: 1.3em;
+      background: var(--pink-primary);
+      vertical-align: middle;
+      margin-left: 2px;
+      animation: blinkCursor 0.8s infinite;
+    }
+
+    @keyframes blinkCursor {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    /* Letter Controls Bar */
+    .letter-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 30px;
+      padding-top: 20px;
+      border-top: 2px dashed #e2d9cc;
+    }
+
+    .letter-btn-group {
+      display: flex;
+      gap: 8px;
+    }
+
+    .letter-btn {
+      background: #f5eedf;
+      border: 1.5px solid #d4c5b2;
+      color: #574c43;
+      padding: 8px 16px;
+      border-radius: var(--radius-full);
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .letter-btn:hover {
+      background: #e9dec9;
+      color: #1c1917;
+      transform: translateY(-2px);
+    }
+
+    .letter-btn.primary {
+      background: linear-gradient(135deg, var(--pink-primary), var(--spidey-red));
+      border: none;
+      color: white;
+      box-shadow: 0 4px 12px var(--pink-glow);
+    }
+    .letter-btn.primary:hover {
+      filter: brightness(1.1);
+    }
+
+    /* =========================================================
+       SECCIÓN 3: GALERÍA DE RECUERDOS (73 FOTOS CON MARCOS TEMÁTICOS)
+       ========================================================= */
+    .gallery-header {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .gallery-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 2rem;
+      color: #fff;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .gallery-subtitle {
+      color: #cbd5e1;
+      font-size: 0.95rem;
+    }
+
+    .gallery-count-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(90deg, #ff7597, #0984e3);
+      color: #fff;
+      padding: 4px 14px;
+      border-radius: var(--radius-full);
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-top: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Gallery Grid */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 22px;
+      padding: 10px 0;
+    }
+
+    /* Custom Themed Photo Frame */
+    .photo-card {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: var(--radius-md);
+      padding: 12px 12px 16px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      position: relative;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      overflow: visible;
+      border: 3px solid #ffb6c1;
+    }
+
+    .photo-card:nth-child(even) {
+      border-color: #60a5fa;
+    }
+
+    .photo-card:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 18px 35px rgba(0,0,0,0.4), 0 0 20px var(--pink-glow);
+      z-index: 5;
+    }
+
+    /* Photo Frame Ornaments: Bow & Spiderweb */
+    .frame-bow {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 38px;
+      height: 38px;
+      filter: drop-shadow(0 4px 6px rgba(0,0,0,0.25));
+      z-index: 6;
+      transition: transform 0.3s ease;
+    }
+    .photo-card:hover .frame-bow {
+      transform: translateX(-50%) scale(1.25) rotate(-5deg);
+    }
+
+    .frame-web {
+      position: absolute;
+      bottom: 4px;
+      right: 4px;
+      width: 32px;
+      height: 32px;
+      opacity: 0.6;
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .photo-img-wrapper {
+      position: relative;
+      width: 100%;
+      padding-top: 115%; /* aspect ratio */
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background: #1e293b;
+    }
+
+    .photo-img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .photo-card:hover .photo-img {
+      transform: scale(1.08);
+    }
+
+    .photo-caption {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      color: #475569;
+      font-weight: 600;
+      padding: 0 4px;
+    }
+
+    .photo-caption-tag {
+      color: var(--pink-primary);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* =========================================================
+       LIGHTBOX / MODAL DE FOTOS A PANTALLA COMPLETA
+       ========================================================= */
+    #photo-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(10, 12, 18, 0.95);
+      backdrop-filter: blur(16px);
+      z-index: 2000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+      touch-action: none;
+    }
+
+    #photo-modal.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-header {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #fff;
+      z-index: 2010;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.7), transparent);
+    }
+
+    .modal-counter {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      background: rgba(255,255,255,0.15);
+      padding: 6px 16px;
+      border-radius: var(--radius-full);
+      backdrop-filter: blur(8px);
+    }
+
+    .modal-close-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.2);
+      border: none;
+      color: white;
+      font-size: 1.4rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+
+    .modal-close-btn:hover {
+      background: var(--pink-primary);
+      transform: scale(1.1) rotate(90deg);
+    }
+
+    .modal-body {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 70px 20px 80px;
+    }
+
+    .modal-img-container {
+      position: relative;
+      max-width: 90vw;
+      max-height: 80vh;
+      border-radius: var(--radius-md);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.8), 0 0 30px var(--pink-glow);
+      border: 3px solid rgba(255, 182, 193, 0.5);
+      overflow: hidden;
+      transition: transform 0.25s ease-out;
+    }
+
+    .modal-img {
+      max-width: 100%;
+      max-height: 80vh;
+      display: block;
+      object-fit: contain;
+      border-radius: var(--radius-md);
+    }
+
+    /* Modal Navigation Arrows */
+    .modal-nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: white;
+      font-size: 1.5rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2010;
+      transition: var(--transition);
+    }
+
+    .modal-nav-btn:hover {
+      background: var(--pink-primary);
+      transform: translateY(-50%) scale(1.15);
+    }
+
+    .modal-prev { left: 20px; }
+    .modal-next { right: 20px; }
+
+    .modal-swipe-hint {
+      position: absolute;
+      bottom: 20px;
+      color: #94a3b8;
+      font-size: 0.85rem;
+      background: rgba(0,0,0,0.5);
+      padding: 6px 16px;
+      border-radius: var(--radius-full);
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* =========================================================
+       BOTTOM FLOATING NAVBAR FOR MOBILE EXPERIENCE
+       ========================================================= */
+    .bottom-navbar {
+      position: fixed;
+      bottom: 15px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 150;
+      background: rgba(20, 24, 36, 0.85);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: var(--radius-full);
+      padding: 6px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+
+    .bottom-nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      background: transparent;
+      border: none;
+      color: #94a3b8;
+      padding: 6px 14px;
+      border-radius: var(--radius-full);
+      cursor: pointer;
+      font-size: 0.75rem;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+
+    .bottom-nav-item.active {
+      color: #fff;
+      background: linear-gradient(135deg, var(--pink-primary) 0%, var(--spidey-red) 100%);
+      box-shadow: 0 4px 15px var(--pink-glow);
+    }
+
+    .bottom-nav-icon {
+      font-size: 1.25rem;
+    }
+
+    /* =========================================================
+       RESPONSIVE BREAKPOINTS
+       ========================================================= */
+    @media (max-width: 640px) {
+      .vault-container {
+        padding: 20px 15px 25px;
+      }
+      .vault-title {
+        font-size: 1.4rem;
+      }
+      .key-btn {
+        padding: 10px 0;
+        font-size: 1.15rem;
+      }
+      .timer-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+      .timer-num {
+        font-size: 1.8rem;
+      }
+      .parchment-card {
+        padding: 25px 18px;
+      }
+      .letter-body {
+        font-size: 1.35rem;
+        line-height: 1.6;
+      }
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+      }
+      .photo-card {
+        padding: 8px 8px 12px;
+      }
+      .modal-nav-btn {
+        display: none; /* Rely on fluid touch gestures/swipes */
+      }
+      .header-chibi {
+        width: 50px;
+        height: 50px;
+      }
+      .header-chibi.kitty { left: 10px; top: 10px; }
+      .header-chibi.spidey { right: 10px; top: 10px; }
+      .header-title {
+        font-size: 1.7rem;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Particle Web & Heart Canvas -->
+  <canvas id="particles-canvas"></canvas>
+
+  <!-- =========================================================
+       1. PANTALLA DE BLOQUEO: BÓVEDA HELLO KITTY X SPIDER-MAN
+       ========================================================= -->
+  <div id="vault-screen">
+    <div class="vault-door-left"></div>
+    <div class="vault-door-right"></div>
+
+    <div class="vault-container" id="vault-box">
+      <!-- Chibi Kitty Flanking Left -->
+      <div class="vault-chibi-kitty" id="kitty-chibi-vault" title="¡Hola mi amor! 🎀">
+        <svg viewBox="0 0 100 100" width="100%" height="100%">
+          <!-- Kitty Head Base -->
+          <ellipse cx="50" cy="54" rx="38" ry="30" fill="#ffffff" stroke="#222" stroke-width="3"/>
+          <!-- Left Ear -->
+          <polygon points="18,34 30,12 40,28" fill="#ffffff" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+          <!-- Right Ear -->
+          <polygon points="60,28 70,12 82,34" fill="#ffffff" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+          <!-- Eyes (Chibi style) -->
+          <ellipse cx="34" cy="54" rx="4.5" ry="6.5" fill="#222"/>
+          <ellipse cx="66" cy="54" rx="4.5" ry="6.5" fill="#222"/>
+          <circle cx="32.5" cy="51.5" r="1.8" fill="#fff"/>
+          <circle cx="64.5" cy="51.5" r="1.8" fill="#fff"/>
+          <!-- Nose (Gold) -->
+          <ellipse cx="50" cy="61" rx="4" ry="2.8" fill="#facc15" stroke="#222" stroke-width="1.8"/>
+          <!-- Whiskers Left -->
+          <line x1="16" y1="52" x2="2" y2="50" stroke="#222" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="16" y1="58" x2="2" y2="60" stroke="#222" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="16" y1="64" x2="4" y2="70" stroke="#222" stroke-width="2.5" stroke-linecap="round"/>
+          <!-- Whiskers Right -->
+          <line x1="84" y1="52" x2="98" y2="50" stroke="#222" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="84" y1="58" x2="98" y2="60" stroke="#222" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="84" y1="64" x2="96" y2="70" stroke="#222" stroke-width="2.5" stroke-linecap="round"/>
+          <!-- Iconic Pink Bow with Spider Web center -->
+          <g transform="translate(62, 16) rotate(15)">
+            <ellipse cx="-14" cy="0" rx="14" ry="10" fill="#ff5e88" stroke="#222" stroke-width="2.5"/>
+            <ellipse cx="14" cy="0" rx="14" ry="10" fill="#ff5e88" stroke="#222" stroke-width="2.5"/>
+            <circle cx="0" cy="0" r="7.5" fill="#e62429" stroke="#222" stroke-width="2.5"/>
+            <!-- Bow Web Center -->
+            <circle cx="0" cy="0" r="3.5" fill="#fff"/>
+          </g>
+          <!-- Cheeks -->
+          <ellipse cx="26" cy="61" rx="6" ry="3.5" fill="#ffb6c1" opacity="0.75"/>
+          <ellipse cx="74" cy="61" rx="6" ry="3.5" fill="#ffb6c1" opacity="0.75"/>
+        </svg>
+      </div>
+
+      <!-- Spider Web String & Chibi Spider-Man Flanking Right -->
+      <div class="spidey-web-line"></div>
+      <div class="vault-chibi-spidey" id="spidey-chibi-vault" title="¡Tu amigable vecino Spidey cuidando la bóveda! 🕷️">
+        <svg viewBox="0 0 100 100" width="100%" height="100%">
+          <!-- Spidey Head Base -->
+          <circle cx="50" cy="50" r="36" fill="#e62429" stroke="#1e2430" stroke-width="3"/>
+          <!-- Web Lines on Mask -->
+          <path d="M50,14 L50,86 M14,50 L86,50 M25,25 L75,75 M25,75 L75,25" stroke="#111" stroke-width="1.8" opacity="0.65"/>
+          <ellipse cx="50" cy="50" rx="26" ry="26" fill="none" stroke="#111" stroke-width="1.8" opacity="0.65"/>
+          <ellipse cx="50" cy="50" rx="14" ry="14" fill="none" stroke="#111" stroke-width="1.8" opacity="0.65"/>
+          <!-- Big Cute Chibi Eyes -->
+          <!-- Left Eye -->
+          <path d="M22,46 Q35,32 45,46 Q35,62 22,46 Z" fill="#ffffff" stroke="#111" stroke-width="3.5" stroke-linejoin="round"/>
+          <!-- Right Eye -->
+          <path d="M78,46 Q65,32 55,46 Q65,62 78,46 Z" fill="#ffffff" stroke="#111" stroke-width="3.5" stroke-linejoin="round"/>
+          <!-- Eye Shading/Highlights -->
+          <path d="M26,44 Q35,36 41,44" stroke="#93c5fd" stroke-width="2" fill="none"/>
+          <path d="M74,44 Q65,36 59,44" stroke="#93c5fd" stroke-width="2" fill="none"/>
+          <!-- Cute Pink Kitty Bow on Spidey's head -->
+          <g transform="translate(30, 18) rotate(-25) scale(0.65)">
+            <ellipse cx="-12" cy="0" rx="12" ry="8" fill="#ff7597" stroke="#222" stroke-width="2"/>
+            <ellipse cx="12" cy="0" rx="12" ry="8" fill="#ff7597" stroke="#222" stroke-width="2"/>
+            <circle cx="0" cy="0" r="6" fill="#ffffff" stroke="#222" stroke-width="2"/>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Vault Header -->
+      <h1 class="vault-title">
+        <span>🎀</span> Bóveda Secreta <span>🕷️</span>
+      </h1>
+      <p class="vault-subtitle">Ingresa la clave para acceder a nuestros recuerdos</p>
+
+      <!-- Central Rotating Wheel -->
+      <div class="vault-wheel-wrapper" id="wheel-wrapper">
+        <div class="vault-wheel-outer" id="vault-wheel">
+          <div class="vault-wheel-spoke spoke-1"></div>
+          <div class="vault-wheel-spoke spoke-2"></div>
+          <div class="vault-wheel-spoke spoke-3"></div>
+        </div>
+        <div class="vault-wheel-center" id="wheel-center-btn">
+          🔒
+        </div>
+      </div>
+
+      <!-- Keypad Display -->
+      <div class="vault-display" id="vault-display">
+        <input 
+          type="text" 
+          id="passcode-input" 
+          class="vault-input" 
+          placeholder="DD / MM / AA" 
+          maxlength="10" 
+          autocomplete="off" 
+          inputmode="numeric"
+        />
+        <span id="lock-status-icon" style="font-size: 1.2rem; color: #94a3b8;">🔑</span>
+      </div>
+
+      <!-- Keypad Buttons -->
+      <div class="keypad-grid">
+        <button class="key-btn" data-key="1">1</button>
+        <button class="key-btn" data-key="2">2</button>
+        <button class="key-btn" data-key="3">3</button>
+        <button class="key-btn" data-key="4">4</button>
+        <button class="key-btn" data-key="5">5</button>
+        <button class="key-btn" data-key="6">6</button>
+        <button class="key-btn" data-key="7">7</button>
+        <button class="key-btn" data-key="8">8</button>
+        <button class="key-btn" data-key="9">9</button>
+        <button class="key-btn action-btn" id="btn-clear" title="Borrar todo">C</button>
+        <button class="key-btn" data-key="0">0</button>
+        <button class="key-btn action-btn" id="btn-backspace" title="Borrar uno">⌫</button>
+        <button class="key-btn submit-btn" id="btn-unlock">
+          <span>Abrir Bóveda</span> <span>🔓</span>
+        </button>
+      </div>
+
+      <!-- Error & Status Feedback -->
+      <div class="vault-feedback" id="vault-feedback">
+        ¡Clave incorrecta amor! 🕷️ Intenta con nuestra fecha especial ❤️
+      </div>
+
+      <div class="vault-hint">
+        <span>💡</span> Pista: Nuestra fecha de aniversario
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       2. INTERIOR DE LA BÓVEDA: CONTENIDO PRINCIPAL
+       ========================================================= -->
+  <main id="main-app">
+
+    <!-- Top Action Buttons (Audio synth & Particles) -->
+    <div class="top-controls">
+      <button class="icon-btn" id="btn-sound-toggle" title="Efectos de Sonido">
+        <span id="sound-icon">🔊</span>
+      </button>
+      <button class="icon-btn" id="btn-theme-heart" title="Lluvia de Corazones">
+        💖
+      </button>
+    </div>
+
+    <!-- App Header with Chibi Mascots -->
+    <header class="app-header">
+      <!-- Kitty Chibi -->
+      <div class="header-chibi kitty" id="kitty-header-avatar" title="Hello Kitty 🎀">
+        <svg viewBox="0 0 100 100" width="100%" height="100%">
+          <ellipse cx="50" cy="54" rx="38" ry="30" fill="#ffffff" stroke="#222" stroke-width="3"/>
+          <polygon points="18,34 30,12 40,28" fill="#ffffff" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+          <polygon points="60,28 70,12 82,34" fill="#ffffff" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+          <ellipse cx="34" cy="54" rx="4.5" ry="6.5" fill="#222"/>
+          <ellipse cx="66" cy="54" rx="4.5" ry="6.5" fill="#222"/>
+          <circle cx="32.5" cy="51.5" r="1.8" fill="#fff"/>
+          <circle cx="64.5" cy="51.5" r="1.8" fill="#fff"/>
+          <ellipse cx="50" cy="61" rx="4" ry="2.8" fill="#facc15" stroke="#222" stroke-width="1.8"/>
+          <line x1="16" y1="52" x2="2" y2="50" stroke="#222" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="16" y1="58" x2="2" y2="60" stroke="#222" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="16" y1="64" x2="4" y2="70" stroke="#222" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="84" y1="52" x2="98" y2="50" stroke="#222" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="84" y1="58" x2="98" y2="60" stroke="#222" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="84" y1="64" x2="96" y2="70" stroke="#222" stroke-width="2.5" stroke-linecap="round"/>
+          <g transform="translate(62, 16) rotate(15)">
+            <ellipse cx="-14" cy="0" rx="14" ry="10" fill="#ff5e88" stroke="#222" stroke-width="2.5"/>
+            <ellipse cx="14" cy="0" rx="14" ry="10" fill="#ff5e88" stroke="#222" stroke-width="2.5"/>
+            <circle cx="0" cy="0" r="7.5" fill="#e62429" stroke="#222" stroke-width="2.5"/>
+          </g>
+          <ellipse cx="26" cy="61" rx="6" ry="3.5" fill="#ffb6c1" opacity="0.8"/>
+          <ellipse cx="74" cy="61" rx="6" ry="3.5" fill="#ffb6c1" opacity="0.8"/>
+        </svg>
+      </div>
+
+      <!-- Spidey Chibi -->
+      <div class="header-chibi spidey" id="spidey-header-avatar" title="Spider-Man 🕷️">
+        <svg viewBox="0 0 100 100" width="100%" height="100%">
+          <circle cx="50" cy="50" r="36" fill="#e62429" stroke="#1e2430" stroke-width="3"/>
+          <path d="M50,14 L50,86 M14,50 L86,50 M25,25 L75,75 M25,75 L75,25" stroke="#111" stroke-width="1.8" opacity="0.65"/>
+          <ellipse cx="50" cy="50" rx="26" ry="26" fill="none" stroke="#111" stroke-width="1.8" opacity="0.65"/>
+          <ellipse cx="50" cy="50" rx="14" ry="14" fill="none" stroke="#111" stroke-width="1.8" opacity="0.65"/>
+          <path d="M22,46 Q35,32 45,46 Q35,62 22,46 Z" fill="#ffffff" stroke="#111" stroke-width="3.5" stroke-linejoin="round"/>
+          <path d="M78,46 Q65,32 55,46 Q65,62 78,46 Z" fill="#ffffff" stroke="#111" stroke-width="3.5" stroke-linejoin="round"/>
+          <path d="M26,44 Q35,36 41,44" stroke="#93c5fd" stroke-width="2" fill="none"/>
+          <path d="M74,44 Q65,36 59,44" stroke="#93c5fd" stroke-width="2" fill="none"/>
+          <g transform="translate(30, 18) rotate(-25) scale(0.65)">
+            <ellipse cx="-12" cy="0" rx="12" ry="8" fill="#ff7597" stroke="#222" stroke-width="2"/>
+            <ellipse cx="12" cy="0" rx="12" ry="8" fill="#ff7597" stroke="#222" stroke-width="2"/>
+            <circle cx="0" cy="0" r="6" fill="#ffffff" stroke="#222" stroke-width="2"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="header-crossover-badge">
+        <span>🎀 Hello Kitty</span> × <span>Spider-Man 🕷️</span>
+      </div>
+
+      <h1 class="header-title">Nuestra Bóveda de Amor</h1>
+      <p class="header-names">
+        Para el amor de mi vida <span class="heart-badge">❤️</span> Nani
+      </p>
+    </header>
+
+    <!-- Top Navigation Tabs (Desktop & Tablet) -->
+    <div class="nav-container">
+      <nav class="nav-pills" role="tablist">
+        <button class="nav-pill active" data-target="section-counter" role="tab">
+          <span>⏰</span> <span>Tiempo Juntos</span>
+        </button>
+        <button class="nav-pill" data-target="section-letter" role="tab">
+          <span>💌</span> <span>Mi Carta</span>
+        </button>
+        <button class="nav-pill" data-target="section-gallery" role="tab">
+          <span>📸</span> <span>Galería (73)</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Main Content Container with Sections -->
+    <div class="sections-wrapper" id="swipe-area">
+
+      <!-- =======================================================
+           SECCIÓN 1: CONTADOR EN VIVO (DESDE 25/06/2025)
+           ======================================================= -->
+      <section id="section-counter" class="app-section active">
+        <div class="counter-card">
+          <!-- Web & Bow SVG Decors -->
+          <svg class="web-corner-tl" viewBox="0 0 100 100" fill="none" stroke="#60a5fa" stroke-width="2">
+            <path d="M0,0 Q50,0 100,0 M0,0 Q0,50 0,100 M0,0 L70,70 M0,30 Q30,30 30,0 M0,60 Q60,60 60,0 M0,90 Q90,90 90,0" opacity="0.6"/>
+          </svg>
+          <svg class="bow-corner-tr" viewBox="0 0 100 100">
+            <g transform="translate(50, 50)">
+              <ellipse cx="-22" cy="0" rx="22" ry="15" fill="#ff7597" stroke="#222" stroke-width="3"/>
+              <ellipse cx="22" cy="0" rx="22" ry="15" fill="#ff7597" stroke="#222" stroke-width="3"/>
+              <circle cx="0" cy="0" r="12" fill="#fff" stroke="#222" stroke-width="3"/>
+            </g>
+          </svg>
+
+          <div class="counter-title-wrap">
+            <span class="counter-badge">✨ Nuestro Tiempo Juntos ✨</span>
+            <h2 class="counter-heading">Cada Segundo a Tu Lado</h2>
+            <p class="counter-date-text">Desde el 25 de Junio de 2025 • 00:00:00</p>
+          </div>
+
+          <!-- Live Timer Grid -->
+          <div class="timer-grid">
+            <div class="timer-unit-box">
+              <span class="timer-num" id="days-count">00</span>
+              <span class="timer-label">Días</span>
+            </div>
+            <div class="timer-unit-box">
+              <span class="timer-num" id="hours-count">00</span>
+              <span class="timer-label">Horas</span>
+            </div>
+            <div class="timer-unit-box">
+              <span class="timer-num" id="mins-count">00</span>
+              <span class="timer-label">Minutos</span>
+            </div>
+            <div class="timer-unit-box">
+              <span class="timer-num" id="secs-count">00</span>
+              <span class="timer-label">Segundos</span>
+            </div>
+          </div>
+
+          <!-- Extra Cute Milestones -->
+          <div class="extra-stats-grid">
+            <div class="stat-pill">
+              <span class="stat-icon">💓</span>
+              <div>
+                <div class="stat-val" id="heartbeats-val">~0</div>
+                <div class="stat-desc">Latidos por vos</div>
+              </div>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-icon">🕸️</span>
+              <div>
+                <div class="stat-val">100% Inseparables</div>
+                <div class="stat-desc">Atrapados en amor</div>
+              </div>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-icon">🎀</span>
+              <div>
+                <div class="stat-val">La Mejor Futura Cirujana</div>
+                <div class="stat-desc">Orgulloso de vos</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================================================
+           SECCIÓN 2: CARTA ANIMADA (TYPEWRITER)
+           ======================================================= -->
+      <section id="section-letter" class="app-section">
+        <div class="letter-container">
+          <div class="parchment-card">
+            <!-- Wax Seal with Kitty & Spidey crossover -->
+            <div class="wax-seal" title="Sellado con amor eterno">
+              <span>❤️</span>
+            </div>
+
+            <div class="letter-header-decor">
+              <!-- Chibi Icon Badge -->
+              <div class="letter-chibi-badge">
+                <svg viewBox="0 0 100 100" width="100%" height="100%">
+                  <ellipse cx="50" cy="50" rx="40" ry="34" fill="#fff" stroke="#ff7597" stroke-width="4"/>
+                  <ellipse cx="36" cy="50" rx="4" ry="6" fill="#333"/>
+                  <ellipse cx="64" cy="50" rx="4" ry="6" fill="#333"/>
+                  <ellipse cx="50" cy="58" rx="3.5" ry="2.5" fill="#facc15"/>
+                  <g transform="translate(68, 24) rotate(15) scale(0.6)">
+                    <ellipse cx="-14" cy="0" rx="14" ry="10" fill="#e62429" stroke="#222" stroke-width="2"/>
+                    <ellipse cx="14" cy="0" rx="14" ry="10" fill="#e62429" stroke="#222" stroke-width="2"/>
+                    <circle cx="0" cy="0" r="7" fill="#ff7597" stroke="#222" stroke-width="2"/>
+                  </g>
+                </svg>
+              </div>
+              <div>
+                <h3 class="letter-title">Para la mujer de mi vida...</h3>
+                <span class="letter-date-meta">💌 Escrito con todo mi corazón</span>
+              </div>
+            </div>
+
+            <!-- Animated Typewriter Content -->
+            <div class="letter-body" id="letter-content-box"></div>
+
+            <!-- Letter Animation Controls -->
+            <div class="letter-controls">
+              <div class="letter-btn-group">
+                <button class="letter-btn primary" id="btn-letter-play-pause">
+                  <span id="letter-play-icon">⏸️</span> <span id="letter-play-text">Pausar</span>
+                </button>
+                <button class="letter-btn" id="btn-letter-restart">
+                  <span>🔄</span> <span>Reiniciar</span>
+                </button>
+              </div>
+              <div class="letter-btn-group">
+                <button class="letter-btn" id="btn-letter-skip">
+                  <span>⚡</span> <span>Mostrar Todo</span>
+                </button>
+                <button class="letter-btn" id="btn-letter-speed">
+                  <span>⏩</span> <span id="speed-label">Velocidad: 1x</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================================================
+           SECCIÓN 3: GALERÍA DE RECUERDOS (73 FOTOS)
+           ======================================================= -->
+      <section id="section-gallery" class="app-section">
+        <div class="gallery-header">
+          <h2 class="gallery-title">Nuestra Galería de Recuerdos</h2>
+          <p class="gallery-subtitle">Cada foto guarda un momento inolvidable juntos 💖</p>
+          <div class="gallery-count-badge">
+            <span>📸</span> <span>73 Recuerdos Guardados en la Bóveda</span>
+          </div>
+        </div>
+
+        <!-- Dynamic Photo Cards Grid -->
+        <div class="gallery-grid" id="gallery-grid"></div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- =========================================================
+       MODAL DE FOTO EN PANTALLA COMPLETA (LIGHTBOX)
+       ========================================================= -->
+  <div id="photo-modal" role="dialog" aria-modal="true">
+    <div class="modal-header">
+      <span class="modal-counter" id="modal-counter">1 / 73</span>
+      <button class="modal-close-btn" id="modal-close-btn" title="Cerrar (o desliza hacia abajo)">
+        ✕
+      </button>
+    </div>
+
+    <div class="modal-body" id="modal-body-area">
+      <button class="modal-nav-btn modal-prev" id="modal-prev-btn" title="Anterior (Desliza derecha)">❮</button>
+      
+      <div class="modal-img-container" id="modal-img-container">
+        <img src="" alt="Recuerdo de amor" class="modal-img" id="modal-img" />
+      </div>
+
+      <button class="modal-nav-btn modal-next" id="modal-next-btn" title="Siguiente (Desliza izquierda)">❯</button>
+      
+      <div class="modal-swipe-hint">
+        <span>👈 Desliza para navegar • Desliza abajo para cerrar 👉</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       BOTTOM FLOATING NAVIGATION BAR FOR MOBILE SWIPES
+       ========================================================= -->
+  <nav class="bottom-navbar" id="bottom-bar">
+    <button class="bottom-nav-item active" data-target="section-counter">
+      <span class="bottom-nav-icon">⏰</span>
+      <span>Tiempo</span>
+    </button>
+    <button class="bottom-nav-item" data-target="section-letter">
+      <span class="bottom-nav-icon">💌</span>
+      <span>Carta</span>
+    </button>
+    <button class="bottom-nav-item" data-target="section-gallery">
+      <span class="bottom-nav-icon">📸</span>
+      <span>Galería</span>
+    </button>
+  </nav>
+
+  <!-- =========================================================
+       JAVASCRIPT LOGIC
+       ========================================================= -->
+  <script>
+    /* =========================================================
+       DATA & ASSETS DEFINITION
+       ========================================================= */
+    // Exact Letter Content from mensaje.txt
+    const LETTER_TEXT = `Te Prepare este regalo para vos, llevaba tiempo queriendo hacerte algun otro detalle, y la verdad me tomo tiempo llegar a este resultado, Dias y Va con todo mi amor y todo mi corazon para la muer De mi vida. ❤️
+
+Esta es la Boveda... del amor jajaja la verdad no sabia muy bien como llamarla, peroo si lo que quiero que sea, y es un lugar en el cual podamos guardar todos nuestros momentos para el futuro, donde hay muy lindos momentos, y que sea ese lugar que uno pueda visitar cuando nos hagamos falta. 💖
+
+Se que esta siendo dificil todo lo que estas pasando, que aveces duele amor, la presion constante, el esfuerzo que pones cada dia al estudio, en Casa y en vos misma para sanar esas heridas, y mientras yo este vivo no voy a dejar de darte detalles, de amarte en cada minima cosa, aunque aveces no pueda darte todo , o comprarte un palacio como lo mereces pero est amor, yo y todo de mi siempre va a ser tuyo. 💕
+
+Nani es la mujer de mi vida, la muer por la que peleo y a la que le peleo jajaj, mato y muero, y cada una de estas fotos muestra a la mujer mas hermosa del mundo VOS MI AMOR Animo que yo se que Dios, te cuida, cada dia, oro por eso mi vida. 💗
+
+Que decirte no? Antes de vos puedo deir que era un desastre, Gracias a vos aprendi, y creci como persona y como hombre, grasias por no rendirte conmigo, aun siendo celoso , enojon y todo JAAJA, gracias por cuidar a mi nene chiquito interior, el gracias a tu amor y tu paciencia se siente seguro y ese mismo es el que hoy te dice, te amo y no hay mujer en este puto mundo que gane a nani, seas una loca, dramatica, celosa, mimada, y que cosas mas, eso es lo que te hace unica, eso hizo que te elija a pesar de nuestras peleas, ahi estoy y voy a estar. 💞
+
+Recuerda que no estas sola, estoy yo y muchas otras personas que te aman, tu familia, y no importa si cuando estas enojada me tratas mal, te desquitas o lo que sea, sos una buena persona , buena mujer  y novia y jamas voy a dejarte de amarte y admirarte, y vos desahogate y todo lo que quieras que aca estoy (; 💓
+
+Quiero verte recibida, y que alcances tus metas y yo aca voy a estar hasta donde las manos me den , para ayudarte a cumplir con esas metas, sos y vas a ser la mejor ciruana, lo se. 💖
+
+Espero que te guste y con todo mi amor esto es para vos. ❤️✨`;
+
+    // 73 Photos from ./fotos/
+    const PHOTOS_LIST = [
+      "IMG-20250703-WA0010.jpg",
+      "IMG-20260203-WA0071(1).jpg",
+      "IMG-20260508-WA0081.jpg",
+      "IMG-20260513-WA0129.jpg",
+      "IMG-20260513-WA0133.jpg",
+      "IMG-20260523-WA0247.jpg",
+      "IMG-20260523-WA0248.jpg",
+      "IMG-20260523-WA0249.jpg",
+      "IMG-20260523-WA0250.jpg",
+      "IMG-20260523-WA0251.jpg",
+      "IMG-20260526-WA0093.jpg",
+      "IMG-20260529-WA0089.jpg",
+      "IMG-20260529-WA0095.jpg",
+      "IMG-20260529-WA0100.jpg",
+      "IMG-20260529-WA0101.jpg",
+      "IMG-20260529-WA0142.jpg",
+      "IMG-20260529-WA0144.jpg",
+      "IMG-20260529-WA0145.jpg",
+      "IMG-20260529-WA0146.jpg",
+      "IMG-20260529-WA0147.jpg",
+      "IMG-20260529-WA0148.jpg",
+      "IMG-20260529-WA0149.jpg",
+      "IMG-20260529-WA0150.jpg",
+      "IMG-20260529-WA0151.jpg",
+      "IMG-20260529-WA0153.jpg",
+      "IMG-20260529-WA0154.jpg",
+      "IMG-20260530-WA0017.jpg",
+      "IMG-20260607-WA0069.jpg",
+      "IMG-20260608-WA0048.jpg",
+      "IMG-20260619-WA0003.jpg",
+      "IMG-20260621-WA0006.jpg",
+      "IMG-20260625-WA0085.jpg",
+      "IMG-20260627-WA0144.jpg",
+      "IMG-20260628-WA0010.jpg",
+      "IMG-20260705-WA0033.jpg",
+      "IMG-20260709-WA0024.jpg",
+      "IMG-20260720-WA0078.jpg",
+      "IMG-20260721-WA0018.jpg",
+      "IMG-20260721-WA0019.jpg",
+      "IMG-20260721-WA0063.jpg",
+      "IMG-20260721-WA0064(1).jpg",
+      "IMG-20260721-WA0065.jpg",
+      "IMG-20260721-WA0066(1).jpg",
+      "IMG-20260721-WA0068.jpg",
+      "IMG-20260727-WA0230.jpg",
+      "IMG-20260727-WA0231.jpg",
+      "IMG-20260727-WA0331.jpg",
+      "IMG-20260727-WA0332.jpg",
+      "IMG-20260727-WA0333.jpg",
+      "IMG-20260727-WA0334.jpg",
+      "IMG-20260729-WA0052.jpg",
+      "IMG-20260729-WA0057.jpg",
+      "IMG-20260730-WA0116.jpg",
+      "IMG-20260804-WA0268(1).jpg",
+      "IMG-20260810-WA0001(1).jpg",
+      "IMG-20260810-WA0002.jpg",
+      "IMG-20260810-WA0003.jpg",
+      "IMG-20260810-WA0004(1).jpg",
+      "IMG-20260810-WA0005.jpg",
+      "WhatsApp Image 2026-08-28 at 2.17.16 AM.jpeg",
+      "WhatsApp Image 2026-08-28 at 2.17.17 AM.jpeg",
+      "WhatsApp Image 2026-08-28 at 2.17.18 AM (1).jpeg",
+      "WhatsApp Image 2026-08-28 at 2.17.18 AM (2).jpeg",
+      "WhatsApp Image 2026-08-28 at 2.17.18 AM (3).jpeg",
+      "WhatsApp Image 2026-08-28 at 2.17.18 AM.jpeg",
+      "WhatsApp Image 2026-08-28 at 2.17.19 AM (1).jpeg",
+      "WhatsApp Image 2026-08-28 at 2.17.19 AM (2).jpeg",
+      "WhatsApp Image 2026-08-28 at 2.17.19 AM (3).jpeg",
+      "WhatsApp Image 2026-08-28 at 2.17.19 AM.jpeg",
+      "WhatsApp Image 2026-08-28 at 2.17.20 AM (1).jpeg",
+      "WhatsApp Image 2026-08-28 at 2.17.20 AM (2).jpeg",
+      "WhatsApp Image 2026-08-28 at 2.17.20 AM (3).jpeg",
+      "WhatsApp Image 2026-08-28 at 2.17.20 AM.jpeg"
+    ];
+
+    /* =========================================================
+       WEB AUDIO SYNTHESIZER (SOUND EFFECTS)
+       ========================================================= */
+    let audioCtx = null;
+    let soundEnabled = true;
+
+    function initAudio() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) {
+          audioCtx = new AudioContext();
+        }
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function playSound(type) {
+      if (!soundEnabled) return;
+      initAudio();
+      if (!audioCtx) return;
+
+      try {
+        const now = audioCtx.currentTime;
+        if (type === 'key') {
+          // Soft cute bubble tap
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(440 + Math.random() * 120, now);
+          osc.frequency.exponentialRampToValueAtTime(780, now + 0.08);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.08);
+        } else if (type === 'error') {
+          // Soft Spider-Man buzzer
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(160, now);
+          osc.frequency.setValueAtTime(120, now + 0.12);
+          gain.gain.setValueAtTime(0.15, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.3);
+        } else if (type === 'unlock') {
+          // Mechanical vault unlock + magical chime
+          const freqs = [392, 523.25, 659.25, 783.99, 1046.5];
+          freqs.forEach((f, idx) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(f, now + idx * 0.1);
+            gain.gain.setValueAtTime(0, now + idx * 0.1);
+            gain.gain.linearRampToValueAtTime(0.18, now + idx * 0.1 + 0.04);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.1 + 0.6);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + idx * 0.1);
+            osc.stop(now + idx * 0.1 + 0.65);
+          });
+        } else if (type === 'type') {
+          // Cute typewriter tick
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'square';
+          osc.frequency.setValueAtTime(1200 + Math.random() * 400, now);
+          gain.gain.setValueAtTime(0.025, now);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.03);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.03);
+        }
+      } catch (e) {
+        console.warn("Audio synth notice:", e);
+      }
+    }
+
+    // Toggle sound button
+    const btnSoundToggle = document.getElementById('btn-sound-toggle');
+    const soundIcon = document.getElementById('sound-icon');
+    btnSoundToggle.addEventListener('click', () => {
+      soundEnabled = !soundEnabled;
+      soundIcon.textContent = soundEnabled ? '🔊' : '🔇';
+      if (soundEnabled) playSound('key');
+    });
+
+    /* =========================================================
+       1. PANTALLA DE BLOQUEO & VALIDACIÓN DE CLAVE
+       ========================================================= */
+    const vaultScreen = document.getElementById('vault-screen');
+    const vaultBox = document.getElementById('vault-box');
+    const vaultWheel = document.getElementById('vault-wheel');
+    const passcodeInput = document.getElementById('passcode-input');
+    const vaultDisplay = document.getElementById('vault-display');
+    const vaultFeedback = document.getElementById('vault-feedback');
+    const btnUnlock = document.getElementById('btn-unlock');
+    const btnClear = document.getElementById('btn-clear');
+    const btnBackspace = document.getElementById('btn-backspace');
+    const mainApp = document.getElementById('main-app');
+
+    // Focus state
+    passcodeInput.addEventListener('focus', () => vaultDisplay.classList.add('focused'));
+    passcodeInput.addEventListener('blur', () => vaultDisplay.classList.remove('focused'));
+
+    // Keypad number buttons
+    document.querySelectorAll('.key-btn[data-key]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const val = btn.getAttribute('data-key');
+        formatAndAddDigit(val);
+        playSound('key');
+      });
+    });
+
+    btnClear.addEventListener('click', () => {
+      passcodeInput.value = '';
+      hideError();
+      playSound('key');
+    });
+
+    btnBackspace.addEventListener('click', () => {
+      removeLastDigit();
+      playSound('key');
+    });
+
+    // Formatting date input: automatically adds slashes as user types
+    function formatAndAddDigit(digit) {
+      hideError();
+      let raw = passcodeInput.value.replace(/[^0-9]/g, '');
+      if (raw.length >= 8) return; // max DDMMYYYY
+      raw += digit;
+      passcodeInput.value = formatRawDigits(raw);
+    }
+
+    function removeLastDigit() {
+      hideError();
+      let raw = passcodeInput.value.replace(/[^0-9]/g, '');
+      raw = raw.slice(0, -1);
+      passcodeInput.value = formatRawDigits(raw);
+    }
+
+    function formatRawDigits(raw) {
+      if (raw.length === 0) return '';
+      if (raw.length <= 2) return raw;
+      if (raw.length <= 4) return raw.slice(0, 2) + '/' + raw.slice(2);
+      return raw.slice(0, 2) + '/' + raw.slice(2, 4) + '/' + raw.slice(4, 8);
+    }
+
+    passcodeInput.addEventListener('input', (e) => {
+      hideError();
+      let raw = e.target.value.replace(/[^0-9]/g, '');
+      e.target.value = formatRawDigits(raw);
+    });
+
+    passcodeInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        validatePasscode();
+      }
+    });
+
+    btnUnlock.addEventListener('click', validatePasscode);
+    document.getElementById('wheel-center-btn').addEventListener('click', validatePasscode);
+
+    function validatePasscode() {
+      initAudio();
+      const val = passcodeInput.value.trim();
+      const normalized = val.replace(/[^0-9]/g, ''); // extracts purely digits
+
+      // Valid variations: 25/06/25 (250625) or 25/06/2025 (25062025) or exact string
+      const isValid = (
+        normalized === '250625' || 
+        normalized === '25062025' || 
+        val === '25/06/25' || 
+        val === '25/06/2025'
+      );
+
+      if (isValid) {
+        unlockVaultSuccess();
+      } else {
+        triggerVaultError();
+      }
+    }
+
+    function triggerVaultError() {
+      playSound('error');
+      vaultBox.classList.add('shake');
+      vaultDisplay.classList.add('error');
+      vaultFeedback.classList.add('show');
+      setTimeout(() => {
+        vaultBox.classList.remove('shake');
+      }, 500);
+    }
+
+    function hideError() {
+      vaultDisplay.classList.remove('error');
+      vaultFeedback.classList.remove('show');
+    }
+
+    function unlockVaultSuccess() {
+      playSound('unlock');
+      hideError();
+      document.getElementById('lock-status-icon').textContent = '💖';
+      
+      // Rotate vault wheel dramatically
+      vaultWheel.style.transform = 'rotate(720deg)';
+
+      // Trigger particle burst
+      burstParticles(window.innerWidth / 2, window.innerHeight / 2, 80);
+
+      setTimeout(() => {
+        vaultScreen.classList.add('opening');
+      }, 500);
+
+      setTimeout(() => {
+        vaultScreen.classList.add('unlocked');
+        mainApp.classList.add('active');
+        // Start live counter and typewriter
+        startLiveCounter();
+        initGallery();
+        startTypewriter();
+      }, 1200);
+    }
+
+    /* =========================================================
+       2. CONTADOR EN VIVO DESDE 2025-06-25T00:00:00
+       ========================================================= */
+    const START_DATE = new Date('2025-06-25T00:00:00');
+    let timerInterval = null;
+
+    function startLiveCounter() {
+      updateCounter();
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(updateCounter, 1000);
+    }
+
+    function updateCounter() {
+      const now = new Date();
+      let diffMs = now - START_DATE;
+      if (diffMs < 0) diffMs = 0;
+
+      const totalSecs = Math.floor(diffMs / 1000);
+      const days = Math.floor(totalSecs / (3600 * 24));
+      const hours = Math.floor((totalSecs % (3600 * 24)) / 3600);
+      const mins = Math.floor((totalSecs % 3600) / 60);
+      const secs = totalSecs % 60;
+
+      document.getElementById('days-count').textContent = String(days).padStart(2, '0');
+      document.getElementById('hours-count').textContent = String(hours).padStart(2, '0');
+      document.getElementById('mins-count').textContent = String(mins).padStart(2, '0');
+      document.getElementById('secs-count').textContent = String(secs).padStart(2, '0');
+
+      // Heartbeats estimate (~75 bpm)
+      const heartbeats = Math.floor(totalSecs * 1.25);
+      document.getElementById('heartbeats-val').textContent = `~${heartbeats.toLocaleString('es-ES')}`;
+    }
+
+    /* =========================================================
+       3. CARTA ANIMADA CON EFECTO DE MÁQUINA DE ESCRIBIR
+       ========================================================= */
+    const letterBox = document.getElementById('letter-content-box');
+    const btnPlayPause = document.getElementById('btn-letter-play-pause');
+    const btnRestart = document.getElementById('btn-letter-restart');
+    const btnSkip = document.getElementById('btn-letter-skip');
+    const btnSpeed = document.getElementById('btn-letter-speed');
+    const playIcon = document.getElementById('letter-play-icon');
+    const playText = document.getElementById('letter-play-text');
+    const speedLabel = document.getElementById('speed-label');
+
+    let typeIndex = 0;
+    let typeTimeout = null;
+    let isTypingPaused = false;
+    let typingSpeed = 35; // ms per char (1x: 35ms, 2x: 18ms, 3x: 8ms)
+    let speedMultiplier = 1;
+
+    function startTypewriter() {
+      letterBox.innerHTML = '';
+      typeIndex = 0;
+      isTypingPaused = false;
+      playIcon.textContent = '⏸️';
+      playText.textContent = 'Pausar';
+      typeNextChar();
+    }
+
+    function typeNextChar() {
+      if (isTypingPaused) return;
+
+      if (typeIndex < LETTER_TEXT.length) {
+        const char = LETTER_TEXT.charAt(typeIndex);
+        letterBox.textContent = LETTER_TEXT.substring(0, typeIndex + 1);
+        
+        // Add animated cursor
+        const cursor = document.createElement('span');
+        cursor.className = 'typing-cursor';
+        letterBox.appendChild(cursor);
+
+        // Sound tick on spaces or periodic characters
+        if (typeIndex % 4 === 0 && char !== ' ' && char !== '\n') {
+          playSound('type');
+        }
+
+        typeIndex++;
+        const delay = (char === '.' || char === '!' || char === '?') 
+          ? typingSpeed * 6 
+          : (char === '\n' ? typingSpeed * 8 : typingSpeed);
+
+        typeTimeout = setTimeout(typeNextChar, delay);
+      } else {
+        // Typing finished
+        playIcon.textContent = '✅';
+        playText.textContent = 'Completa';
+        burstParticles(window.innerWidth / 2, window.innerHeight * 0.4, 40);
+      }
+    }
+
+    btnPlayPause.addEventListener('click', () => {
+      if (typeIndex >= LETTER_TEXT.length) {
+        startTypewriter();
+        return;
+      }
+      isTypingPaused = !isTypingPaused;
+      if (isTypingPaused) {
+        clearTimeout(typeTimeout);
+        playIcon.textContent = '▶️';
+        playText.textContent = 'Reanudar';
+      } else {
+        playIcon.textContent = '⏸️';
+        playText.textContent = 'Pausar';
+        typeNextChar();
+      }
+    });
+
+    btnRestart.addEventListener('click', () => {
+      clearTimeout(typeTimeout);
+      startTypewriter();
+    });
+
+    btnSkip.addEventListener('click', () => {
+      clearTimeout(typeTimeout);
+      typeIndex = LETTER_TEXT.length;
+      letterBox.textContent = LETTER_TEXT;
+      isTypingPaused = true;
+      playIcon.textContent = '✅';
+      playText.textContent = 'Completa';
+      burstParticles(window.innerWidth / 2, window.innerHeight * 0.4, 50);
+    });
+
+    btnSpeed.addEventListener('click', () => {
+      if (speedMultiplier === 1) {
+        speedMultiplier = 2;
+        typingSpeed = 16;
+        speedLabel.textContent = 'Velocidad: 2x';
+      } else if (speedMultiplier === 2) {
+        speedMultiplier = 4;
+        typingSpeed = 6;
+        speedLabel.textContent = 'Velocidad: 4x';
+      } else {
+        speedMultiplier = 1;
+        typingSpeed = 35;
+        speedLabel.textContent = 'Velocidad: 1x';
+      }
+    });
+
+    /* =========================================================
+       4. GALERÍA DE RECUERDOS (73 FOTOS) & MARCOS TEMÁTICOS
+       ========================================================= */
+    const galleryGrid = document.getElementById('gallery-grid');
+
+    function initGallery() {
+      galleryGrid.innerHTML = '';
+      PHOTOS_LIST.forEach((filename, index) => {
+        const card = document.createElement('div');
+        card.className = 'photo-card';
+        card.setAttribute('data-index', index);
+
+        // Bow SVG string
+        const bowSVG = `
+          <svg class="frame-bow" viewBox="0 0 100 100">
+            <g transform="translate(50, 50)">
+              <ellipse cx="-20" cy="0" rx="20" ry="14" fill="#ff7597" stroke="#222" stroke-width="3"/>
+              <ellipse cx="20" cy="0" rx="20" ry="14" fill="#ff7597" stroke="#222" stroke-width="3"/>
+              <circle cx="0" cy="0" r="10" fill="#ffffff" stroke="#222" stroke-width="3"/>
+            </g>
+          </svg>
+        `;
+
+        // Spiderweb corner SVG string
+        const webSVG = `
+          <svg class="frame-web" viewBox="0 0 100 100" stroke="#0984e3" stroke-width="4" fill="none">
+            <path d="M100,0 Q100,100 0,100 M100,30 Q100,100 30,100 M100,60 Q100,100 60,100 M100,100 L0,0" opacity="0.65"/>
+          </svg>
+        `;
+
+        card.innerHTML = `
+          ${bowSVG}
+          <div class="photo-img-wrapper">
+            <img 
+              src="./fotos/${encodeURIComponent(filename)}" 
+              alt="Recuerdo #${index + 1}" 
+              class="photo-img" 
+              loading="lazy"
+            />
+          </div>
+          ${webSVG}
+          <div class="photo-caption">
+            <span class="photo-caption-tag"><span>💖</span> Recuerdo #${index + 1}</span>
+            <span>🎀 🕷️</span>
+          </div>
+        `;
+
+        card.addEventListener('click', () => openPhotoModal(index));
+        galleryGrid.appendChild(card);
+      });
+    }
+
+    /* =========================================================
+       5. MODAL DE FOTOS / LIGHTBOX A PANTALLA COMPLETA
+       ========================================================= */
+    const photoModal = document.getElementById('photo-modal');
+    const modalImg = document.getElementById('modal-img');
+    const modalImgContainer = document.getElementById('modal-img-container');
+    const modalCounter = document.getElementById('modal-counter');
+    const modalCloseBtn = document.getElementById('modal-close-btn');
+    const modalPrevBtn = document.getElementById('modal-prev-btn');
+    const modalNextBtn = document.getElementById('modal-next-btn');
+
+    let currentPhotoIndex = 0;
+
+    function openPhotoModal(index) {
+      currentPhotoIndex = index;
+      updateModalPhoto();
+      photoModal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+      playSound('key');
+    }
+
+    function closePhotoModal() {
+      photoModal.classList.remove('active');
+      document.body.style.overflow = '';
+      modalImgContainer.style.transform = 'translateY(0) scale(1)';
+      playSound('key');
+    }
+
+    function updateModalPhoto() {
+      const filename = PHOTOS_LIST[currentPhotoIndex];
+      modalImg.src = `./fotos/${encodeURIComponent(filename)}`;
+      modalCounter.textContent = `${currentPhotoIndex + 1} / ${PHOTOS_LIST.length}`;
+      modalImgContainer.style.transform = 'scale(0.95)';
+      setTimeout(() => {
+        modalImgContainer.style.transform = 'scale(1)';
+      }, 50);
+    }
+
+    function nextPhoto() {
+      currentPhotoIndex = (currentPhotoIndex + 1) % PHOTOS_LIST.length;
+      updateModalPhoto();
+      playSound('key');
+    }
+
+    function prevPhoto() {
+      currentPhotoIndex = (currentPhotoIndex - 1 + PHOTOS_LIST.length) % PHOTOS_LIST.length;
+      updateModalPhoto();
+      playSound('key');
+    }
+
+    modalCloseBtn.addEventListener('click', closePhotoModal);
+    modalNextBtn.addEventListener('click', nextPhoto);
+    modalPrevBtn.addEventListener('click', prevPhoto);
+
+    // Keyboard navigation
+    window.addEventListener('keydown', (e) => {
+      if (!photoModal.classList.contains('active')) return;
+      if (e.key === 'Escape') closePhotoModal();
+      if (e.key === 'ArrowRight') nextPhoto();
+      if (e.key === 'ArrowLeft') prevPhoto();
+    });
+
+    /* =========================================================
+       6. EXPERIENCIA MÓVIL Y GESTOS TÁCTILES (SWIPES)
+       ========================================================= */
+    // Gestures on Fullscreen Modal
+    let modalTouchStartX = 0;
+    let modalTouchStartY = 0;
+    let modalTouchCurrentX = 0;
+    let modalTouchCurrentY = 0;
+
+    photoModal.addEventListener('touchstart', (e) => {
+      modalTouchStartX = e.touches[0].clientX;
+      modalTouchStartY = e.touches[0].clientY;
+      modalTouchCurrentX = modalTouchStartX;
+      modalTouchCurrentY = modalTouchStartY;
+    }, { passive: true });
+
+    photoModal.addEventListener('touchmove', (e) => {
+      modalTouchCurrentX = e.touches[0].clientX;
+      modalTouchCurrentY = e.touches[0].clientY;
+      const diffY = modalTouchCurrentY - modalTouchStartY;
+      // If dragging downward, translate modal image for fluid feel
+      if (diffY > 0) {
+        modalImgContainer.style.transform = `translateY(${diffY * 0.7}px) scale(${Math.max(0.7, 1 - diffY / 800)})`;
+      }
+    }, { passive: true });
+
+    photoModal.addEventListener('touchend', (e) => {
+      const diffX = modalTouchCurrentX - modalTouchStartX;
+      const diffY = modalTouchCurrentY - modalTouchStartY;
+
+      // Vertical swipe down to close modal
+      if (diffY > 100 && Math.abs(diffY) > Math.abs(diffX)) {
+        closePhotoModal();
+        return;
+      }
+
+      // Horizontal swipe to navigate photos
+      if (Math.abs(diffX) > 50 && Math.abs(diffX) > Math.abs(diffY)) {
+        if (diffX < 0) {
+          nextPhoto(); // Swipe Left -> Next
+        } else {
+          prevPhoto(); // Swipe Right -> Prev
+        }
+      }
+
+      // Reset any drag transforms
+      modalImgContainer.style.transform = 'translateY(0) scale(1)';
+    });
+
+    // Gestures on Main Sections for fluid section switching
+    const sections = ['section-counter', 'section-letter', 'section-gallery'];
+    let currentSectionIndex = 0;
+
+    let appTouchStartX = 0;
+    let appTouchStartY = 0;
+    const swipeArea = document.getElementById('swipe-area');
+
+    swipeArea.addEventListener('touchstart', (e) => {
+      appTouchStartX = e.touches[0].clientX;
+      appTouchStartY = e.touches[0].clientY;
+    }, { passive: true });
+
+    swipeArea.addEventListener('touchend', (e) => {
+      // Avoid triggering when interacting inside inputs or modal
+      if (photoModal.classList.contains('active')) return;
+
+      const appTouchEndX = e.changedTouches[0].clientX;
+      const appTouchEndY = e.changedTouches[0].clientY;
+      const diffX = appTouchEndX - appTouchStartX;
+      const diffY = appTouchEndY - appTouchStartY;
+
+      // Horizontal swipe detection (> 80px threshold & mostly horizontal)
+      if (Math.abs(diffX) > 80 && Math.abs(diffX) > Math.abs(diffY) * 1.5) {
+        if (diffX < 0 && currentSectionIndex < sections.length - 1) {
+          // Swipe left -> go forward
+          switchSection(sections[currentSectionIndex + 1]);
+        } else if (diffX > 0 && currentSectionIndex > 0) {
+          // Swipe right -> go back
+          switchSection(sections[currentSectionIndex - 1]);
+        }
+      }
+    });
+
+    function switchSection(targetId) {
+      document.querySelectorAll('.app-section').forEach(sec => sec.classList.remove('active'));
+      const targetSec = document.getElementById(targetId);
+      if (targetSec) targetSec.classList.add('active');
+
+      // Update Desktop tabs & Bottom bar pills
+      document.querySelectorAll('.nav-pill, .bottom-nav-item').forEach(btn => {
+        if (btn.getAttribute('data-target') === targetId) {
+          btn.classList.add('active');
+        } else {
+          btn.classList.remove('active');
+        }
+      });
+
+      currentSectionIndex = sections.indexOf(targetId);
+      playSound('key');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Connect nav tabs click handlers
+    document.querySelectorAll('.nav-pill, .bottom-nav-item').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-target');
+        switchSection(target);
+      });
+    });
+
+    /* =========================================================
+       7. CANVAS PARTICLES & CONFETTI / HEARTS / SPIDERWEBS
+       ========================================================= */
+    const canvas = document.getElementById('particles-canvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    class Particle {
+      constructor(x, y, isBurst = false) {
+        this.x = x !== undefined ? x : Math.random() * canvas.width;
+        this.y = y !== undefined ? y : Math.random() * canvas.height;
+        this.size = Math.random() * 14 + 10;
+        this.type = Math.random() > 0.4 ? 'heart' : (Math.random() > 0.5 ? 'sparkle' : 'web');
+        this.color = Math.random() > 0.5 ? '#ff7597' : (Math.random() > 0.5 ? '#e62429' : '#0984e3');
+        this.isBurst = isBurst;
+        
+        if (isBurst) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = Math.random() * 8 + 3;
+          this.vx = Math.cos(angle) * speed;
+          this.vy = Math.sin(angle) * speed;
+          this.alpha = 1;
+          this.decay = Math.random() * 0.02 + 0.01;
+        } else {
+          this.vx = (Math.random() - 0.5) * 1.2;
+          this.vy = -(Math.random() * 1.5 + 0.5);
+          this.alpha = Math.random() * 0.6 + 0.2;
+        }
+        this.rotation = Math.random() * Math.PI * 2;
+        this.vRot = (Math.random() - 0.5) * 0.05;
+      }
+
+      update() {
+        this.x += this.vx;
+        this.y += this.vy;
+        this.rotation += this.vRot;
+
+        if (this.isBurst) {
+          this.vy += 0.15; // gravity
+          this.alpha -= this.decay;
+        } else {
+          if (this.y < -20) {
+            this.y = canvas.height + 20;
+            this.x = Math.random() * canvas.width;
+          }
+        }
+      }
+
+      draw() {
+        ctx.save();
+        ctx.translate(this.x, this.y);
+        ctx.rotate(this.rotation);
+        ctx.globalAlpha = Math.max(0, this.alpha);
+
+        if (this.type === 'heart') {
+          ctx.fillStyle = this.color;
+          ctx.beginPath();
+          const topCurveHeight = this.size * 0.3;
+          ctx.moveTo(0, topCurveHeight);
+          ctx.bezierCurveTo(0, 0, -this.size / 2, 0, -this.size / 2, topCurveHeight);
+          ctx.bezierCurveTo(-this.size / 2, (this.size + topCurveHeight) / 2, 0, this.size, 0, this.size);
+          ctx.bezierCurveTo(0, this.size, this.size / 2, (this.size + topCurveHeight) / 2, this.size / 2, topCurveHeight);
+          ctx.bezierCurveTo(this.size / 2, 0, 0, 0, 0, topCurveHeight);
+          ctx.fill();
+        } else if (this.type === 'sparkle') {
+          ctx.fillStyle = '#fef08a';
+          ctx.beginPath();
+          ctx.arc(0, 0, this.size * 0.3, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          // Spiderweb symbol
+          ctx.strokeStyle = this.color;
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.arc(0, 0, this.size * 0.4, 0, Math.PI * 2);
+          ctx.moveTo(-this.size * 0.4, 0); ctx.lineTo(this.size * 0.4, 0);
+          ctx.moveTo(0, -this.size * 0.4); ctx.lineTo(0, this.size * 0.4);
+          ctx.stroke();
+        }
+
+        ctx.restore();
+      }
+    }
+
+    // Ambient floating particles
+    for (let i = 0; i < 30; i++) {
+      particles.push(new Particle());
+    }
+
+    function burstParticles(x, y, count = 50) {
+      for (let i = 0; i < count; i++) {
+        particles.push(new Particle(x, y, true));
+      }
+    }
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.update();
+        p.draw();
+        if (p.isBurst && p.alpha <= 0) {
+          particles.splice(i, 1);
+        }
+      }
+      requestAnimationFrame(animateParticles);
+    }
+    animateParticles();
+
+    // Heart button burst
+    document.getElementById('btn-theme-heart').addEventListener('click', () => {
+      burstParticles(window.innerWidth / 2, window.innerHeight * 0.5, 60);
+      playSound('unlock');
+    });
+
+    // Touch tap on background creates mini heart bursts
+    window.addEventListener('pointerdown', (e) => {
+      if (Math.random() > 0.4) {
+        burstParticles(e.clientX, e.clientY, 8);
+      }
+    });
+
+  </script>
+</body>
+</html>
